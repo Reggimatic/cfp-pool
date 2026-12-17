@@ -2,7 +2,7 @@ import { ESPN_URL, parseEspn, resolve, poolLine, lockTime } from "./pool.js";
 
 const $ = (s) => document.querySelector(s);
 const ROUNDS = ["", "First round", "Quarterfinals", "Semifinals", "Championship"];
-const SHORT = ["", "Round 1", "Quarters", "Semis", "Final"];
+const SHORT = ["", "Round 1", "Quarters", "Semis", "NCG"];
 const demo = new URLSearchParams(location.search).has("demo");
 let data, espn = {}, round = null, espnDown = false;
 
