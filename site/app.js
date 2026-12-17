@@ -1,4 +1,4 @@
-import { ESPN_URL, parseEspn, resolve, standings, poolLine, lockTime } from "./pool.js";
+import { ESPN_URL, parseEspn, resolve, poolLine, lockTime } from "./pool.js";
 
 const $ = (s) => document.querySelector(s);
 const ROUNDS = ["", "First round", "Quarterfinals", "Semifinals", "Championship"];
@@ -11,30 +11,44 @@ const when = (d, o) => new Date(d).toLocaleString("en-US", { timeZone: "America/
 const day = (d) => when(d, { weekday: "short", month: "short", day: "numeric" });
 const time = (d) => when(d, { hour: "numeric", minute: "2-digit" }) + " ET";
 
-function bar(slot, g, games) {
+const img = (t, cls) => `<img class="${cls}" src="${logo(t)}" alt="${cls === "mark" ? "" : data.teams[t].name}" title="${data.teams[t].name}">`;
+
+function bar(slot, g, games, pos) {
   if (!slot.team) {
     const f = games[slot.from];
-    const names = f.slots.map((s) => s.team);
-    const text = names.every(Boolean) ? `${names.join(" / ")} winner` : `${f.round === 3 ? "Semifinal" : f.label} winner`;
-    return `<div class="bar tbd">${slot.owner ? `<span class="owner">${slot.owner}</span>` : ""}<span class="abbr">${text}</span></div>`;
+    const teams = f.slots.map((s) => s.team);
+    const text = teams.every(Boolean)
+      ? `${img(teams[0], "logo")}<span class="abbr">or</span>${img(teams[1], "logo")}`
+      : `<span class="abbr">${f.round === 3 ? "Semifinal" : f.label} winner</span>`;
+    return `<div class="bar tbd">${slot.owner ? `<span class="owner">${slot.owner}</span>` : ""}${text}</div>`;
   }
-  const t = data.teams[slot.team], cls = ["bar"];
-  if (g?.covered && !g.sameOwner) cls.push(g.covered === slot.team ? "covered" : "missed");
-  if (g?.winner && g.winner !== slot.team) cls.push("out");
+  const t = data.teams[slot.team], cls = ["bar", pos];
+  // Winner/loser styling waits for the final score.
+  if (g.state === "post") {
+    if (g.covered) cls.push(g.covered === slot.team ? "covered" : "missed");
+    if (g.score[slot.team] < Math.max(...Object.values(g.score))) cls.push("lost");
+  }
   return `<div class="${cls.join(" ")}" style="--team:${t.color}">
-    <img class="mark" src="${logo(slot.team)}" alt=""><img class="logo" src="${logo(slot.team)}" alt="">
-    <span class="owner">${slot.owner}</span><span class="abbr">${t.name}</span>
+    ${img(slot.team, "mark")}<span class="seed">${t.seed}</span>${img(slot.team, "logo")}
+    <span class="owner">${slot.owner}</span>
     ${slot.takeover ? `<span class="take" role="img" aria-label="Taken over" title="${slot.owner} took over ${t.name}">⇄</span>` : ""}
-    ${g?.score ? `<span class="score">${g.score[slot.team]}</span>` : ""}<span class="seed">${t.seed}</span></div>`;
+    ${g.score ? `<span class="score">${g.score[slot.team]}</span>` : ""}</div>`;
 }
+
+const lockIcon = (locked) => {
+  const text = locked ? "Line is locked" : "Not locked yet. Locks at 11:30 AM ET on game day";
+  return `<svg class="lock ${locked ? "on" : ""}" viewBox="0 0 16 16" role="img" aria-label="${text}"><title>${text}</title>
+    <path d="${locked ? "M5 7V4.8a3 3 0 0 1 6 0V7" : "M5 7V4.3a3 3 0 0 1 5.8-1"}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/></svg>`;
+};
 
 function lineRow(g) {
   let left = "";
-  if (g.line) left = `<b>${g.line.fav} -${g.line.pts}</b>`;
+  if (g.line) left = `<b>${g.line.fav} -${g.line.pts}</b>${lockIcon(true)}`;
   else if (g.ready && g.state !== "pre") left = "No line set";
   else if (g.liveOdds) {
     const home = espn[g.espnId].home, l = poolLine(g.liveOdds, home);
-    left = `${l.fav} -${l.pts} <span title="Locks 11:30 AM ET on game day">(not locked)</span>`;
+    left = `${l.fav} -${l.pts}${lockIcon(false)}`;
   }
   let right = "";
   if (g.state === "post") right = "Final";
@@ -49,25 +63,19 @@ function bracket(games) {
   const col = (r) => `<section class="round ${r === round ? "show" : ""}"><h2>${ROUNDS[r]}</h2><div class="games">
     ${all.filter((g) => g.round === r).map((g) => {
       const label = [g.round === 3 && g.espnId ? (g.espnId === "401874300" ? "Orange Bowl" : "Sugar Bowl") : g.label, g.state === "pre" && g.tv].filter(Boolean).join(" · ");
-      return `<div class="cell r${r}">${label ? `<div class="label">${label}</div>` : ""}${bar(g.slots[0], g, games)}${lineRow(g)}${bar(g.slots[1], g, games)}</div>`;
+      return `<div class="cell r${r}">${label ? `<div class="label">${label}</div>` : ""}${bar(g.slots[0], g, games, "upper")}${lineRow(g)}${bar(g.slots[1], g, games, "lower")}</div>`;
     }).join("")}</div></section>`;
   return `<p class="note">Lines are DraftKings, via ESPN. They lock at 11:30 AM ET on game day. ⇄ means the team was taken over.</p>
     <div class="pills">${[1, 2, 3, 4].map((r) => `<button data-r="${r}" class="${r === round ? "on" : ""}">${SHORT[r]}</button>`).join("")}</div>
     <div class="bracket">${[1, 2, 3, 4].map(col).join("")}</div>`;
 }
 
-function leaderboard(games) {
-  const rows = standings(data, games);
-  return `<div class="narrow"><h2>Leaderboard</h2>${rows.map((r) => {
-    const dead = !r.teams.length && !r.champ;
-    return `<div class="row ${dead ? "dead" : ""} ${r.champ ? "champ" : ""}"><span class="owner">${r.champ ? "🏆 " : ""}${r.owner}</span>
-      <div class="bars">${r.champ ? `Wins the $${data.pot} pot` : dead ? "Eliminated" : r.teams.map((t) => bar({ ...t, owner: "" }, null, games)).join("")}</div>
-      <span class="stat">${r.covers} ${r.covers === 1 ? "cover" : "covers"}<br>${r.takeovers} ${r.takeovers === 1 ? "takeover" : "takeovers"}</span></div>`;
-  }).join("")}</div>`;
+function draft() {
+  const owners = Object.entries(data.owners), n = owners.length;
+  const pick = (num, t) => `<span class="pick"><span class="num">${num}.</span>${img(t, "logo")}<span>${data.teams[t].name} (${data.teams[t].seed})</span></span>`;
+  return `<div class="narrow"><h2>Draft</h2>${owners.map(([o, [first, second]], i) =>
+    `<div class="row"><span class="owner">${o}</span>${pick(i + 1, first)}${pick(2 * n - i, second)}</div>`).join("")}</div>`;
 }
-
-const draft = () => `<div class="narrow"><h2>Draft</h2><p class="note">The teams everyone started with.</p>
-  ${Object.entries(data.owners).map(([o, ts]) => `<div class="row"><span class="owner">${o}</span><div class="bars">${ts.map((t) => bar({ team: t, owner: "" }, null, {})).join("")}</div></div>`).join("")}</div>`;
 
 const rules = () => `<div class="narrow rules"><h2>Rules</h2>
   <h3>Basics</h3><ul><li>Six participants, $25 buy-in, $${data.pot} pot.</li></ul>
@@ -84,7 +92,7 @@ function render() {
   const games = resolve(data, espn);
   const page = location.hash.slice(1) || "bracket";
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.hash === "#" + page));
-  $("#app").innerHTML = (({ bracket, draft, leaderboard, rules })[page] ?? bracket)(games);
+  $("#app").innerHTML = (({ bracket, draft, rules })[page] ?? bracket)(games);
   const n = $("#notice");
   n.hidden = !(demo || espnDown);
   n.textContent = demo ? "Sample results, not real scores" : "Live scores aren't loading right now. Retrying.";

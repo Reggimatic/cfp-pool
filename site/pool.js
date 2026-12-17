@@ -100,22 +100,3 @@ export function resolve(data, espn = {}) {
   }
   return games;
 }
-
-/** Who is still alive, and with what. */
-export function standings(data, games) {
-  const rows = Object.fromEntries(
-    Object.keys(data.owners).map((o) => [o, { owner: o, teams: [], covers: 0, takeovers: 0, champ: false }]));
-  for (const g of Object.values(games)) {
-    if (g.winner) {
-      const r = rows[g.nextOwner];
-      if (!g.sameOwner) r.covers++;
-      if (g.takeover) r.takeovers++;
-      if (g.round === 4) r.champ = true;
-    } else {
-      for (const s of g.slots)
-        if (s.team) rows[s.owner].teams.push({ team: s.team, game: g.id, takeover: s.takeover });
-    }
-  }
-  return Object.values(rows).sort((a, b) =>
-    b.champ - a.champ || b.teams.length - a.teams.length || b.covers - a.covers);
-}

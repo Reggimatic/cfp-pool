@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { poolLine, coveredBy, lockTime, resolve, standings } from "../site/pool.js";
+import { poolLine, coveredBy, lockTime, resolve } from "../site/pool.js";
 import { apply, nextLock } from "../scripts/update.mjs";
 
 const fresh = () => {
@@ -52,9 +52,8 @@ test("title goes to the owner who covers, even if that team loses", () => {
   play(d, "qfc", "UTAH", 3.5, { UTAH: 30, MIA: 10 }); play(d, "qfd", "ND", 3.5, { ND: 30, TENN: 10 });
   play(d, "sfa", "UGA", 3.5, { UGA: 30, TEX: 10 }); play(d, "sfb", "ND", 3.5, { UTAH: 3, ND: 20 });
   play(d, "ncg", "UGA", 6.5, { UGA: 23, ND: 20 });
-  const s = standings(d, resolve(d));
-  assert.equal(s[0].owner, "Rob"); assert.equal(s[0].champ, true);
-  assert.equal(s.filter((r) => r.champ).length, 1);
+  const g = resolve(d).ncg;
+  assert.equal(g.winner, "UGA"); assert.equal(g.nextOwner, "Rob");
 });
 
 const ev = (o = {}) => ({ start: "2026-12-19T17:00Z", state: "pre", completed: false, home: "TENN",
