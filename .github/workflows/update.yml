@@ -1,0 +1,53 @@
+name: Lock lines and publish
+# Lines lock at 11:30 AM ET (16:30 UTC). GitHub often starts scheduled jobs late, so several
+# start early and the script waits for 11:30 itself. Later runs do nothing if it's done.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 15 18,19,30 12 *"
+    - cron: "7,17,32,40,48 16 18,19,30 12 *"
+    - cron: "7,22,37,52 15 1,14,15,25 1 *"
+    - cron: "7,17,32,40,48 16 1,14,15,25 1 *"
+    - cron: "17 12 18-31 12 *"   # record last night's finals
+    - cron: "17 12 1-27 1 *"
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pool
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+      - name: Lock lines, record finals
+        run: node scripts/update.mjs ${{ github.event_name == 'schedule' && '--wait' || '' }}
+      - name: Save changes
+        run: |
+          git diff --quiet site/data.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update lines and finals" site/data.json
+          git pull --rebase origin main
+          git push
+      - run: rm -f site/demo.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

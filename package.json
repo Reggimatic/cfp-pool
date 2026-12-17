@@ -1,0 +1,1 @@
+{ "name": "cfp-pool", "private": true, "type": "module", "scripts": { "test": "node --test test/*.test.mjs", "update": "node scripts/update.mjs", "dev": "python3 -m http.server 4173 -d site" } }
