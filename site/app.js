@@ -67,9 +67,9 @@ function bracket(games) {
       const label = [g.round === 3 && g.espnId ? (g.espnId === "401874300" ? "Orange Bowl" : "Sugar Bowl") : g.label, g.state === "pre" && g.tv].filter(Boolean).join(" · ");
       return `<div class="cell r${r}">${label ? `<div class="label">${label}</div>` : ""}${bar(g.slots[0], g, games)}${lineRow(g)}${bar(g.slots[1], g, games)}</div>`;
     }).join("")}</div></section>`;
-  return `<p class="note">Lines are DraftKings, via ESPN. They lock at 11:30 AM ET on game day. ⇄ means the team was taken over.</p>
-    <div class="pills">${[1, 2, 3, 4].map((r) => `<button data-r="${r}" class="${r === round ? "on" : ""}">${SHORT[r]}</button>`).join("")}</div>
-    <div class="bracket">${[1, 2, 3, 4].map(col).join("")}</div>`;
+  return `<div class="pills">${[1, 2, 3, 4].map((r) => `<button data-r="${r}" class="${r === round ? "on" : ""}">${SHORT[r]}</button>`).join("")}</div>
+    <div class="bracket">${[1, 2, 3, 4].map(col).join("")}</div>
+    <p class="note">Lines provided by DraftKings. Lines lock the day of each game at 11:30 AM ET. ⇄ indicates a team stolen by an outright loser covering the spread.</p>`;
 }
 
 function draft() {
@@ -83,8 +83,7 @@ const rules = () => `<div class="narrow rules"><h2>Rules</h2>
   <h3>Basics</h3><ul><li>Six participants, $25 buy-in, $${data.pot} pot.</li></ul>
   <h3>Draft</h3><ul><li>Draft order is randomly drawn, 1 through 6.</li><li>The first person can pick any team. The order reverses in the second round.</li></ul>
   <h3>Format</h3><ul><li>Every game is judged against the spread.</li>
-  <li>If your team loses but covers, you take over the winning team. For example, you have Indiana as a 6.5-point underdog and they lose to Notre Dame by 3. You win the matchup and own Notre Dame in the next round.</li>
-  <li>If you own both teams in a game, you keep the winner.</li></ul>
+  <li>If your team loses but covers, you take over the winning team. For example, you have Indiana as a 6.5-point underdog and they lose to Notre Dame by 3. You win the matchup and own Notre Dame in the next round.</li></ul>
   <h3>Lines</h3><ul><li>Lines are DraftKings, as shown on ESPN, and lock at 11:30 AM ET on the day of the game.</li>
   <li>A line without a hook drops by a half point. A 7-point line becomes -6.5 for the favorite and +6.5 for the underdog.</li>
   <li>In a pick'em, the designated home team becomes a 0.5-point favorite.</li></ul>

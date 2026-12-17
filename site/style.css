@@ -16,7 +16,7 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--gold); outline-o
 #notice { margin:0; padding:8px 20px; background:var(--gold); color:#1a1400; font-weight:600; }
 main { max-width:1320px; margin:0 auto; padding:20px; }
 .narrow { max-width:680px; margin:0 auto; }
-.note,.empty { color:var(--dim); margin:0 0 18px; }
+.note,.empty { color:var(--dim); margin:18px 0; }
 
 /* team bar */
 .bar { position:relative; display:flex; align-items:center; gap:9px; height:42px; padding:0 12px 0 34px; overflow:hidden; background:var(--team,#222c37); color:#fff; }
@@ -58,17 +58,17 @@ main { max-width:1320px; margin:0 auto; padding:20px; }
   .cell:not(.r4)::after { content:""; position:absolute; left:100%; top:50%; width:15px; border-top:1px solid var(--edge); }
   .cell:not(.r1)::before { content:""; position:absolute; right:100%; top:50%; width:15px; border-top:1px solid var(--edge); }
   /* First-round games sit level with the open quarterfinal slot they feed (36px below center). */
-  .r1 { top:36px; }
+  .r1 { top:36px; } .bracket { padding-bottom:36px; }
   .cell.r2::before { top:calc(50% + 36px); }
   .r2::after,.r3::after { border-right:1px solid var(--edge); height:50%; }
   .r2:nth-child(even)::after,.r3:nth-child(even)::after { top:auto; bottom:50%; border-top:0; border-bottom:1px solid var(--edge); }
 }
 @media (max-width:900px) {
-  main { overflow-x:clip; padding:14px 12px 32px; } header { padding:12px 12px 0; }
+  main { min-height:80vh; touch-action:pan-y pinch-zoom; overflow-x:clip; padding:14px 12px 32px; } header { padding:12px 12px 0; }
   .pills { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:14px; }
   .pills button { font:500 14px Oswald,sans-serif; padding:10px 2px; text-transform:uppercase; background:var(--panel); color:var(--dim); border:1px solid var(--edge); border-radius:4px; cursor:pointer; }
   .pills button.on { background:var(--gold); border-color:var(--gold); color:#1a1400; }
-  .bracket { display:block; touch-action:pan-y pinch-zoom; min-height:70vh; }
+  .bracket { display:block; }
   .next { animation:slide .18s ease-out; --from:40px; } .prev { animation:slide .18s ease-out; --from:-40px; }
   .round { display:none; } .round.show { display:block; } .round h2 { display:none; }
   .bar { height:48px; } .cell { padding:14px 0; }
