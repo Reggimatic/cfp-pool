@@ -197,7 +197,7 @@
         "@qfa",
         "@qfb"
       ],
-      "label": "Semifinal · Jan 14 or 15"
+      "label": "Semifinal", "dateText": "Jan 14 or 15"
     },
     {
       "id": "sfb",
@@ -210,7 +210,7 @@
         "@qfc",
         "@qfd"
       ],
-      "label": "Semifinal · Jan 14 or 15"
+      "label": "Semifinal", "dateText": "Jan 14 or 15"
     },
     {
       "id": "ncg",

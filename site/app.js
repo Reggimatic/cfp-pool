@@ -13,16 +13,16 @@ const time = (d) => when(d, { hour: "numeric", minute: "2-digit" }) + " ET";
 
 const img = (t, cls) => `<img class="${cls}" src="${logo(t)}" alt="${cls === "mark" ? "" : data.teams[t].name}" title="${data.teams[t].name}">`;
 
-function bar(slot, g, games, pos) {
+function bar(slot, g, games) {
   if (!slot.team) {
     const f = games[slot.from];
     const teams = f.slots.map((s) => s.team);
     const text = teams.every(Boolean)
       ? `${img(teams[0], "logo")}<span class="abbr">or</span>${img(teams[1], "logo")}`
-      : `<span class="abbr">${f.round === 3 ? "Semifinal" : f.label} winner</span>`;
+      : `<span class="abbr">${f.label} winner</span>`;
     return `<div class="bar tbd">${slot.owner ? `<span class="owner">${slot.owner}</span>` : ""}${text}</div>`;
   }
-  const t = data.teams[slot.team], cls = ["bar", pos];
+  const t = data.teams[slot.team], cls = ["bar"];
   // Winner/loser styling waits for the final score.
   if (g.state === "post") {
     if (g.covered) cls.push(g.covered === slot.team ? "covered" : "missed");
@@ -37,9 +37,10 @@ function bar(slot, g, games, pos) {
 
 const lockIcon = (locked) => {
   const text = locked ? "Line is locked" : "Not locked yet. Locks at 11:30 AM ET on game day";
-  return `<svg class="lock ${locked ? "on" : ""}" viewBox="0 0 16 16" role="img" aria-label="${text}"><title>${text}</title>
-    <path d="${locked ? "M5 7V4.8a3 3 0 0 1 6 0V7" : "M5 7V4.3a3 3 0 0 1 5.8-1"}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    <rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/></svg>`;
+  // Unlocked: the arm is swung out to the side of the body.
+  return `<svg class="lock ${locked ? "on" : ""}" viewBox="0 0 ${locked ? 12 : 18} 16" role="img" aria-label="${text}"><title>${text}</title>
+    <path d="${locked ? "M3 8V5a3 3 0 0 1 6 0V8" : "M9 8V5a3.5 3.5 0 0 1 7 0V7.5"}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <rect x="1" y="7.5" width="10" height="7.5" rx="1.5" fill="currentColor"/></svg>`;
 };
 
 function lineRow(g) {
@@ -54,6 +55,7 @@ function lineRow(g) {
   if (g.state === "post") right = "Final";
   else if (g.state === "in") right = `<span class="live">${g.detail}</span>`;
   else if (g.start) right = `${day(g.start)}, ${time(g.start)}`;
+  else if (g.dateText) right = g.dateText;
   return `<div class="line"><span>${left}</span><span>${right}</span></div>`;
 }
 
@@ -63,7 +65,7 @@ function bracket(games) {
   const col = (r) => `<section class="round ${r === round ? "show" : ""}"><h2>${ROUNDS[r]}</h2><div class="games">
     ${all.filter((g) => g.round === r).map((g) => {
       const label = [g.round === 3 && g.espnId ? (g.espnId === "401874300" ? "Orange Bowl" : "Sugar Bowl") : g.label, g.state === "pre" && g.tv].filter(Boolean).join(" · ");
-      return `<div class="cell r${r}">${label ? `<div class="label">${label}</div>` : ""}${bar(g.slots[0], g, games, "upper")}${lineRow(g)}${bar(g.slots[1], g, games, "lower")}</div>`;
+      return `<div class="cell r${r}">${label ? `<div class="label">${label}</div>` : ""}${bar(g.slots[0], g, games)}${lineRow(g)}${bar(g.slots[1], g, games)}</div>`;
     }).join("")}</div></section>`;
   return `<p class="note">Lines are DraftKings, via ESPN. They lock at 11:30 AM ET on game day. ⇄ means the team was taken over.</p>
     <div class="pills">${[1, 2, 3, 4].map((r) => `<button data-r="${r}" class="${r === round ? "on" : ""}">${SHORT[r]}</button>`).join("")}</div>
@@ -124,8 +126,27 @@ async function refresh() {
 }
 
 addEventListener("hashchange", () => data && render());
+function showRound(r) {
+  if (r < 1 || r > 4 || r === round) return;
+  const dir = r > round ? "next" : "prev";
+  round = r;
+  render();
+  $(".bracket").classList.add(dir);
+}
 $("#app").addEventListener("click", (e) => {
   const b = e.target.closest("[data-r]");
-  if (b) { round = +b.dataset.r; render(); }
+  if (b) showRound(+b.dataset.r);
 });
+
+// Swipe between rounds where they show one at a time.
+let touch = null;
+$("#app").addEventListener("touchstart", (e) => {
+  touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+}, { passive: true });
+$("#app").addEventListener("touchend", (e) => {
+  if (!touch || !$(".bracket") || !matchMedia("(max-width:900px)").matches) return;
+  const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
+  touch = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) showRound(round + (dx < 0 ? 1 : -1));
+}, { passive: true });
 refresh();
