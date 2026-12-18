@@ -2,40 +2,242 @@
   "season": "2026-27",
   "pot": 150,
   "owners": {
-    "Mason": ["UGA", "BOIS"],
-    "Byrd": ["WAKE", "TTU"],
-    "Rob": ["ND", "IOWA"],
-    "Craig": ["IU", "BYU"],
-    "Joel": ["MIA", "TENN"],
-    "Heiliger": ["UTAH", "TEX"]
+    "Mason": [
+      "UGA",
+      "BOIS"
+    ],
+    "Byrd": [
+      "WAKE",
+      "TTU"
+    ],
+    "Rob": [
+      "ND",
+      "IOWA"
+    ],
+    "Craig": [
+      "IU",
+      "BYU"
+    ],
+    "Joel": [
+      "MIA",
+      "TENN"
+    ],
+    "Heiliger": [
+      "UTAH",
+      "TEX"
+    ]
   },
   "teams": {
-    "UGA":  { "espn": "61",   "seed": 1,  "name": "Georgia",     "color": "#ba0c2f" },
-    "UTAH": { "espn": "254",  "seed": 2,  "name": "Utah",        "color": "#be0000" },
-    "ND":   { "espn": "87",   "seed": 3,  "name": "Notre Dame",  "color": "#0c2340" },
-    "WAKE": { "espn": "154",  "seed": 4,  "name": "Wake Forest", "color": "#2c2a29" },
-    "TEX":  { "espn": "251",  "seed": 5,  "name": "Texas",       "color": "#af5c37" },
-    "TENN": { "espn": "2633", "seed": 6,  "name": "Tennessee",   "color": "#e87600" },
-    "MIA":  { "espn": "2390", "seed": 7,  "name": "Miami",       "color": "#035131" },
-    "BYU":  { "espn": "252",  "seed": 8,  "name": "BYU",         "color": "#0047ba" },
-    "IU":   { "espn": "84",   "seed": 9,  "name": "Indiana",     "color": "#970310" },
-    "TTU":  { "espn": "2641", "seed": 10, "name": "Texas Tech",  "color": "#1d1d1d" },
-    "IOWA": { "espn": "2294", "seed": 11, "name": "Iowa",        "color": "#231f20" },
-    "BOIS": { "espn": "68",   "seed": 12, "name": "Boise State", "color": "#0033a0" }
+    "UGA": {
+      "espn": "61",
+      "seed": 1,
+      "name": "Georgia",
+      "color": "#ba0c2f"
+    },
+    "UTAH": {
+      "espn": "254",
+      "seed": 2,
+      "name": "Utah",
+      "color": "#be0000"
+    },
+    "ND": {
+      "espn": "87",
+      "seed": 3,
+      "name": "Notre Dame",
+      "color": "#0c2340"
+    },
+    "WAKE": {
+      "espn": "154",
+      "seed": 4,
+      "name": "Wake Forest",
+      "color": "#2c2a29"
+    },
+    "TEX": {
+      "espn": "251",
+      "seed": 5,
+      "name": "Texas",
+      "color": "#af5c37"
+    },
+    "TENN": {
+      "espn": "2633",
+      "seed": 6,
+      "name": "Tennessee",
+      "color": "#e87600"
+    },
+    "MIA": {
+      "espn": "2390",
+      "seed": 7,
+      "name": "Miami",
+      "color": "#035131"
+    },
+    "BYU": {
+      "espn": "252",
+      "seed": 8,
+      "name": "BYU",
+      "color": "#0047ba"
+    },
+    "IU": {
+      "espn": "84",
+      "seed": 9,
+      "name": "Indiana",
+      "color": "#970310"
+    },
+    "TTU": {
+      "espn": "2641",
+      "seed": 10,
+      "name": "Texas Tech",
+      "color": "#1d1d1d"
+    },
+    "IOWA": {
+      "espn": "2294",
+      "seed": 11,
+      "name": "Iowa",
+      "color": "#231f20"
+    },
+    "BOIS": {
+      "espn": "68",
+      "seed": 12,
+      "name": "Boise State",
+      "color": "#0033a0"
+    }
   },
   "games": [
-    { "id": "r1a", "round": 1, "espn": "401874295", "slots": ["BYU", "IU"],      "start": "2026-12-19T01:00Z" },
-    { "id": "r1b", "round": 1, "espn": "401874297", "slots": ["TEX", "BOIS"],    "start": "2026-12-19T20:30Z" },
-    { "id": "r1c", "round": 1, "espn": "401874298", "slots": ["MIA", "TTU"],     "start": "2026-12-20T00:30Z" },
-    { "id": "r1d", "round": 1, "espn": "401874296", "slots": ["TENN", "IOWA"],   "start": "2026-12-19T17:00Z" },
-    { "id": "qfa", "round": 2, "espn": "401874342", "slots": ["UGA", "@r1a"],    "start": "2027-01-01T21:00Z", "label": "Peach Bowl" },
-    { "id": "qfb", "round": 2, "espn": "401874321", "slots": ["WAKE", "@r1b"],   "start": "2027-01-02T01:00Z", "label": "Rose Bowl" },
-    { "id": "qfc", "round": 2, "espn": "401874299", "slots": ["UTAH", "@r1c"],   "start": "2026-12-31T00:30Z", "label": "Fiesta Bowl" },
-    { "id": "qfd", "round": 2, "espn": "401874320", "slots": ["ND", "@r1d"],     "start": "2027-01-01T17:00Z", "label": "Cotton Bowl" },
-    { "id": "sfa", "round": 3, "espn": ["401874300", "401874301"], "slots": ["@qfa", "@qfb"], "label": "Semifinal", "dateText": "Jan 14 or 15" },
-    { "id": "sfb", "round": 3, "espn": ["401874300", "401874301"], "slots": ["@qfc", "@qfd"], "label": "Semifinal", "dateText": "Jan 14 or 15" },
-    { "id": "ncg", "round": 4, "espn": "401874322", "slots": ["@sfa", "@sfb"],   "start": "2027-01-26T00:30Z", "label": "National Championship" }
+    {
+      "id": "r1a",
+      "round": 1,
+      "espn": "401874295",
+      "slots": [
+        "BYU",
+        "IU"
+      ],
+      "start": "2026-12-19T01:00Z"
+    },
+    {
+      "id": "r1b",
+      "round": 1,
+      "espn": "401874297",
+      "slots": [
+        "TEX",
+        "BOIS"
+      ],
+      "start": "2026-12-19T20:30Z"
+    },
+    {
+      "id": "r1c",
+      "round": 1,
+      "espn": "401874298",
+      "slots": [
+        "MIA",
+        "TTU"
+      ],
+      "start": "2026-12-20T00:30Z"
+    },
+    {
+      "id": "r1d",
+      "round": 1,
+      "espn": "401874296",
+      "slots": [
+        "TENN",
+        "IOWA"
+      ],
+      "start": "2026-12-19T17:00Z"
+    },
+    {
+      "id": "qfa",
+      "round": 2,
+      "espn": "401874342",
+      "slots": [
+        "UGA",
+        "@r1a"
+      ],
+      "start": "2027-01-01T21:00Z",
+      "label": "Peach Bowl"
+    },
+    {
+      "id": "qfb",
+      "round": 2,
+      "espn": "401874321",
+      "slots": [
+        "WAKE",
+        "@r1b"
+      ],
+      "start": "2027-01-02T01:00Z",
+      "label": "Rose Bowl"
+    },
+    {
+      "id": "qfc",
+      "round": 2,
+      "espn": "401874299",
+      "slots": [
+        "UTAH",
+        "@r1c"
+      ],
+      "start": "2026-12-31T00:30Z",
+      "label": "Fiesta Bowl"
+    },
+    {
+      "id": "qfd",
+      "round": 2,
+      "espn": "401874320",
+      "slots": [
+        "ND",
+        "@r1d"
+      ],
+      "start": "2027-01-01T17:00Z",
+      "label": "Cotton Bowl"
+    },
+    {
+      "id": "sfa",
+      "round": 3,
+      "espn": [
+        "401874300",
+        "401874301"
+      ],
+      "slots": [
+        "@qfa",
+        "@qfb"
+      ],
+      "label": "Semifinal",
+      "dateText": "Jan 14 or 15"
+    },
+    {
+      "id": "sfb",
+      "round": 3,
+      "espn": [
+        "401874300",
+        "401874301"
+      ],
+      "slots": [
+        "@qfc",
+        "@qfd"
+      ],
+      "label": "Semifinal",
+      "dateText": "Jan 14 or 15"
+    },
+    {
+      "id": "ncg",
+      "round": 4,
+      "espn": "401874322",
+      "slots": [
+        "@sfa",
+        "@sfb"
+      ],
+      "start": "2027-01-26T00:30Z",
+      "label": "National Championship"
+    }
   ],
-  "lines": {},
+  "lines": {
+    "r1a": {
+      "fav": "IU",
+      "pts": 1.5,
+      "raw": {
+        "fav": "IU",
+        "pts": 1.5
+      },
+      "source": "DraftKings",
+      "lockedAt": "2026-12-18T17:41:22.108Z",
+      "locked": true
+    }
+  },
   "finals": {}
 }
