@@ -237,7 +237,45 @@
       "source": "DraftKings",
       "lockedAt": "2026-12-18T17:41:22.108Z",
       "locked": true
+    },
+    "r1b": {
+      "fav": "TEX",
+      "pts": 17.5,
+      "raw": {
+        "fav": "TEX",
+        "pts": 17.5
+      },
+      "source": "DraftKings",
+      "lockedAt": "2026-12-19T16:58:55.366Z",
+      "locked": true
+    },
+    "r1c": {
+      "fav": "MIA",
+      "pts": 7.5,
+      "raw": {
+        "fav": "MIA",
+        "pts": 7.5
+      },
+      "source": "DraftKings",
+      "lockedAt": "2026-12-19T16:58:55.366Z",
+      "locked": true
+    },
+    "r1d": {
+      "fav": "TENN",
+      "pts": 3.5,
+      "raw": {
+        "fav": "TENN",
+        "pts": 3.5
+      },
+      "source": "DraftKings",
+      "lockedAt": "2026-12-19T16:58:55.366Z",
+      "locked": true
     }
   },
-  "finals": {}
+  "finals": {
+    "r1a": {
+      "BYU": 31,
+      "IU": 21
+    }
+  }
 }
