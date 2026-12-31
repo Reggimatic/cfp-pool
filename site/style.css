@@ -1,4 +1,4 @@
-:root { --bg:#10151b; --panel:#18202a; --edge:#33404e; --text:#eef2f5; --dim:#9fadba; --gold:#ffc933; --green:#2bff7e; }
+:root { --bg:#272e35; --panel:#18202a; --edge:#33404e; --text:#eef2f5; --dim:#9fadba; --gold:#ffc933; --green:#2bff7e; }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
 body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,sans-serif; }

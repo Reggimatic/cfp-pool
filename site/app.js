@@ -31,7 +31,7 @@ function bar(slot, g, games) {
   return `<div class="${cls.join(" ")}" style="--team:${t.color}">
     ${img(slot.team, "mark")}<span class="seed">${t.seed}</span>${img(slot.team, "logo")}
     <span class="owner">${slot.owner}</span>
-    ${slot.takeover ? `<span class="take" role="img" aria-label="Taken over" title="${slot.owner} took over ${t.name}">⇄</span>` : ""}
+    ${g.takeover && g.covered === slot.team ? `<span class="take" role="img" aria-label="Stole ${data.teams[g.winner].name}" title="${slot.owner} stole ${data.teams[g.winner].name}">⇄</span>` : ""}
     ${g.score ? `<span class="score">${g.score[slot.team]}</span>` : ""}</div>`;
 }
 
