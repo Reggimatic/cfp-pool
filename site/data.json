@@ -281,6 +281,39 @@
       "source": "Set by hand (11:30 AM ET DraftKings line, announced to the group)",
       "lockedAt": "2026-12-30T21:50:00.000Z",
       "locked": true
+    },
+    "qfd": {
+      "fav": "ND",
+      "pts": 10.5,
+      "raw": {
+        "fav": "ND",
+        "pts": 10.5
+      },
+      "source": "Set by hand (11:30 AM ET DraftKings line, announced to the group)",
+      "lockedAt": "2027-01-01T16:30:00.000Z",
+      "locked": true
+    },
+    "qfa": {
+      "fav": "UGA",
+      "pts": 17.5,
+      "raw": {
+        "fav": "UGA",
+        "pts": 17.5
+      },
+      "source": "Set by hand (11:30 AM ET DraftKings line, announced to the group)",
+      "lockedAt": "2027-01-01T16:30:00.000Z",
+      "locked": true
+    },
+    "qfb": {
+      "fav": "TEX",
+      "pts": 3.5,
+      "raw": {
+        "fav": "TEX",
+        "pts": 3.5
+      },
+      "source": "Set by hand (11:30 AM ET DraftKings line, announced to the group)",
+      "lockedAt": "2027-01-01T16:30:00.000Z",
+      "locked": true
     }
   },
   "finals": {
