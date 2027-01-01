@@ -161,7 +161,7 @@
         "WAKE",
         "@r1b"
       ],
-      "start": "2027-01-02T01:00Z",
+      "start": "2027-01-02T21:00Z",
       "label": "Rose Bowl"
     },
     {
@@ -299,17 +299,6 @@
       "raw": {
         "fav": "UGA",
         "pts": 17.5
-      },
-      "source": "Set by hand (11:30 AM ET DraftKings line, announced to the group)",
-      "lockedAt": "2027-01-01T16:30:00.000Z",
-      "locked": true
-    },
-    "qfb": {
-      "fav": "TEX",
-      "pts": 3.5,
-      "raw": {
-        "fav": "TEX",
-        "pts": 3.5
       },
       "source": "Set by hand (11:30 AM ET DraftKings line, announced to the group)",
       "lockedAt": "2027-01-01T16:30:00.000Z",
